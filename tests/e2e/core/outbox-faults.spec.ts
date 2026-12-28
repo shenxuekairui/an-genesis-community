@@ -126,8 +126,12 @@ test('an older outbox refuses a future database without replacing its contents',
     const db = await open(false)
     try {
       const text = await new Promise<string>((resolve, reject) => {
-        const request = db.transaction('future').objectStore('future').get(1)
-        request.onsuccess = () => resolve(request.result)
+        // A read request can succeed while its transaction still keeps the
+        // connection alive. Finish the transaction before closing and deleting.
+        const tx = db.transaction('future')
+        const request = tx.objectStore('future').get(1)
+        tx.oncomplete = () => resolve(request.result)
+        tx.onabort = () => reject(tx.error ?? new Error('future outbox read aborted'))
         request.onerror = () => reject(request.error)
       })
       return { rejected, version: db.version, text }
