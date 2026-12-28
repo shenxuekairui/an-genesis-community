@@ -140,6 +140,9 @@ export function Dialog({
     }
 
     const handleClose = () => {
+      // close() queues a notification. A fast Escape → Enter can reopen this
+      // same element before the event for the old opening is delivered.
+      if (dialog.open) return
       const reason = closeReasonRef.current
       dialog.returnValue = ''
       if (wasOpenRef.current) {

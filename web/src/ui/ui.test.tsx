@@ -141,6 +141,24 @@ describe('CaptureActions', () => {
 })
 
 describe('Dialog', () => {
+  test('a queued close from the previous opening cannot dismiss a reopened dialog', () => {
+    const onClose = vi.fn()
+    const panel = (open: boolean) => (
+      <Dialog open={open} title="确认操作" onClose={onClose}>请核对</Dialog>
+    )
+    const view = render(panel(true))
+    const dialog = screen.getByRole('dialog') as HTMLDialogElement
+    view.rerender(panel(false))
+    view.rerender(panel(true))
+    expect(dialog.open).toBe(true)
+    // A native close notification can arrive after the next showModal().
+    dialog.dispatchEvent(new Event('close'))
+    expect(onClose).not.toHaveBeenCalled()
+    dialog.removeAttribute('open')
+    dialog.dispatchEvent(new Event('close'))
+    expect(onClose).toHaveBeenCalledExactlyOnceWith('dismiss')
+  })
+
   test('opens, cancels via Escape or close button, and restores focus to invoker', async () => {
     const user = userEvent.setup()
     const reasons: string[] = []
