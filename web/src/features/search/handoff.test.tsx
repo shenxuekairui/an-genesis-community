@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { createRef } from 'react'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import type { StoredView } from '../../../../contracts/structured-views.ts'
 import type { CatalogWorkspaceHandle } from '../catalog/index.ts'
@@ -48,6 +48,17 @@ function host() {
     replace(items: StoredView[]) { views = items } }
 }
 const name = () => (screen.getByLabelText('视图名称') as HTMLInputElement).value
+
+async function returnFromDetail(s: ReturnType<typeof host>) {
+  const hit = await screen.findByText('命中实验')
+  await act(async () => { fireEvent.click(hit) })
+  await waitFor(() => expect(s.ref.current?.getState().activeTab).toBe('detail'))
+  // The detail tab may already be visible while the final record read still
+  // owns navigation. Only exercise Back once the user can activate it.
+  const back = screen.getByText<HTMLButtonElement>('返回筛选结果')
+  await waitFor(() => expect(back.disabled).toBe(false))
+  await act(async () => { fireEvent.click(back) })
+}
 
 test('repeat home selection reads the current version even after another view or collapsing the panel', async () => {
   const s = host()
@@ -121,9 +132,7 @@ test.each([2, 3])('lost update receipt keeps the reopened pin at its latest revi
 
 test.each(['remove', 'update', 'conflict'])('detail snapshot is invalidated by %s before returning to library', async action => {
   const s = host()
-  fireEvent.click(await screen.findByText('命中实验'))
-  await waitFor(() => expect(s.ref.current?.getState().activeTab).toBe('detail'))
-  fireEvent.click(screen.getByText('返回筛选结果'))
+  await returnFromDetail(s)
   await screen.findByText('移除视图')
   if (action === 'conflict') {
     s.replace([s.b])
@@ -132,8 +141,8 @@ test.each(['remove', 'update', 'conflict'])('detail snapshot is invalidated by %
   fireEvent.change(screen.getByLabelText('视图名称'), { target: { value: '新版甲' } })
   fireEvent.click(screen.getByText(action === 'remove' ? '移除视图' : '更新智能视图'))
   await screen.findByText(action === 'remove' ? /已移除视图，/ : action === 'update' ? /已保存智能视图「新版甲/ : /重新打开后核对/)
-  fireEvent.click(screen.getByRole('tab', { name: '每日记录' }))
-  fireEvent.click(screen.getByRole('tab', { name: '实验库与目录' }))
+  await act(async () => { fireEvent.click(screen.getByRole('tab', { name: '每日记录' })) })
+  await act(async () => { fireEvent.click(screen.getByRole('tab', { name: '实验库与目录' })) })
   if (action === 'update') {
     await waitFor(() => expect(name()).toBe('新版甲'))
   } else {
@@ -144,9 +153,7 @@ test.each(['remove', 'update', 'conflict'])('detail snapshot is invalidated by %
 
 test('after detail return, a parent render cannot restore a removed condition from the original home pin', async () => {
   const s = host()
-  fireEvent.click(await screen.findByText('命中实验'))
-  await waitFor(() => expect(s.ref.current?.getState().activeTab).toBe('detail'))
-  fireEvent.click(screen.getByText('返回筛选结果'))
+  await returnFromDetail(s)
   await screen.findByText('已固定 · 视图甲')
   const chip = '移除条件 关键词 视图甲'
   fireEvent.click(await screen.findByLabelText(chip))
@@ -154,6 +161,6 @@ test('after detail return, a parent render cannot restore a removed condition fr
   s.reload(s.destination)
   expect(screen.queryByLabelText(chip)).toBeNull()
   expect(s.query.mock.calls.at(-1)?.[0].criteria).toEqual({})
-  s.reload(s.home())
+  await act(async () => { s.reload(s.home()) })
   expect(await screen.findByLabelText(chip)).toBeTruthy()
 })

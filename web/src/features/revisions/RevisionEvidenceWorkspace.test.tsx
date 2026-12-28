@@ -222,7 +222,10 @@ describe('RevisionEvidenceWorkspace (React StrictMode + jsdom)', () => {
     await user.click(document.querySelector('[data-choice-btn="body:custom"]')!)
     const customInput = document.querySelector('[data-custom-merge-input="body"]') as HTMLTextAreaElement
     await user.clear(customInput)
-    await user.type(customInput, '🧪人工双侧合并正文：保留 −1.45 V 与 −1.50 V 复核对照。')
+    // Submit the complete edit in one paste. Per-key rerenders can outlive
+    // the test on a busy runner and send keystrokes into the next dialog.
+    expect(document.activeElement).toBe(customInput)
+    await user.paste('🧪人工双侧合并正文：保留 −1.45 V 与 −1.50 V 复核对照。')
 
     await user.click(document.querySelector('[data-choice-btn="section:result:server"]')!)
     await user.click(document.querySelector('[data-choice-btn="sourceRefs:union"]')!)
@@ -232,10 +235,8 @@ describe('RevisionEvidenceWorkspace (React StrictMode + jsdom)', () => {
     await user.click(document.querySelector('[data-choice-btn="relatedIds:union"]')!)
     expect(submitBtn.disabled).toBe(false)
 
-    await user.type(
-      screen.getByLabelText(/修订说明/),
-      '三方人工核对并合并全部原件与关联记录',
-    )
+    await user.click(screen.getByLabelText(/修订说明/))
+    await user.paste('三方人工核对并合并全部原件与关联记录')
     await user.click(submitBtn)
 
     await waitFor(() => expect(patches).toHaveLength(1))
@@ -313,7 +314,8 @@ describe('RevisionEvidenceWorkspace (React StrictMode + jsdom)', () => {
     await user.click(document.querySelector('[data-choice-btn="body:custom"]')!)
     const customInput = document.querySelector('[data-custom-merge-input="body"]') as HTMLTextAreaElement
     await user.clear(customInput)
-    await user.type(customInput, '我的关键自定义合并文本_PRESERVED')
+    expect(document.activeElement).toBe(customInput)
+    await user.paste('我的关键自定义合并文本_PRESERVED')
     await user.click(document.querySelector('[data-choice-btn="section:result:local"]')!)
     await user.click(document.querySelector('[data-choice-btn="sourceRefs:union"]')!)
     await user.click(document.querySelector('[data-choice-btn="relatedIds:union"]')!)
