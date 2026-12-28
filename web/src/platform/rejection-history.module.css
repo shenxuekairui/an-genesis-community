@@ -1,0 +1,45 @@
+.item,
+.basis,
+.reversed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.item {
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--line, #c7d8d1);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.actions h3 { margin-inline-end: auto; }
+.item h4 { color: var(--accent, #185f56); }
+.reason { white-space: pre-wrap; overflow-wrap: anywhere; }
+.basis {
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid #9fc6b8;
+}
+.basis > div + div {
+  border-block-start: 1px solid var(--line, #c7d8d1);
+  padding-block-start: 8px;
+}
+.item small { display: block; font-size: .875rem; }
+.item summary {
+  cursor: pointer;
+  color: var(--accent, #185f56);
+  min-block-size: 44px;
+  padding-block: 9px;
+}
+.reversed {
+  padding: 12px;
+  border-radius: 12px;
+  background: #f0f7f3;
+}
+.item textarea { max-inline-size: 100%; font-size: 1rem; }
+.item button, .actions button { white-space: normal; overflow-wrap: anywhere; }

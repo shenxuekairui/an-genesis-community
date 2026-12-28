@@ -1,0 +1,126 @@
+:root {
+  --eln-nav-bg: #0c383b;
+  --eln-nav-bg-hover: #144a4e;
+  --eln-nav-bg-active: #1a5a5e;
+  --eln-nav-border: rgba(255, 255, 255, 0.12);
+  --eln-nav-text: #eff7f6;
+  --eln-nav-muted: #a6c9c5;
+
+  --eln-primary: #00685d;
+  --eln-primary-hover: #00544b;
+  --eln-primary-soft: #e3f3ec;
+  --eln-primary-soft-hover: #d3ebdf;
+  --eln-primary-border: #b6dfd0;
+
+  --eln-surface-bg: #f5f8f5;
+  --eln-surface-card: #ffffff;
+  --eln-surface-subtle: #eff4f2;
+  --eln-border: #d7e3de;
+  --eln-border-strong: #b4c8c0;
+
+  --eln-text: #183035;
+  --eln-text-muted: #496168;
+
+  --eln-amber: #92400e;
+  --eln-amber-bg: #fef3c7;
+  --eln-amber-border: #f3cc7a;
+
+  --eln-ref-blue: #1e40af;
+  --eln-ref-blue-bg: #eff6ff;
+  --eln-ref-blue-border: #bfdbfe;
+
+  --eln-danger: #b91c1c;
+  --eln-danger-bg: #fef2f2;
+  --eln-danger-border: #fecaca;
+
+  --eln-success: #065f46;
+  --eln-success-bg: #ecfdf5;
+  --eln-success-border: #a7f3d0;
+
+  --eln-space-1: 4px;
+  --eln-space-2: 8px;
+  --eln-space-3: 12px;
+  --eln-space-4: 16px;
+  --eln-space-6: 24px;
+  --eln-space-8: 32px;
+
+  --eln-radius-sm: 8px;
+  --eln-radius-md: 12px;
+  --eln-radius-lg: 16px;
+  --eln-radius-pill: 999px;
+
+  --eln-shadow-card: 0 1px 2px rgba(12, 56, 59, 0.05), 0 6px 20px rgba(12, 56, 59, 0.05);
+  --eln-shadow-dialog: 0 18px 48px rgba(12, 56, 59, 0.24);
+
+  --eln-font-sans: 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --eln-font-mono: 'Cascadia Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --eln-target-min: 44px;
+  --eln-sidebar-width: 248px;
+  --eln-bottom-bar-height: 68px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-bottom: calc(var(--eln-bottom-bar-height) + var(--eln-space-4) + env(safe-area-inset-bottom, 0px));
+  scroll-padding-top: calc(var(--eln-space-4) + env(safe-area-inset-top, 0px));
+}
+
+body {
+  margin: 0;
+  color: var(--eln-text);
+  background: var(--eln-surface-bg);
+  font-family: var(--eln-font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+:where(p, li) {
+  text-wrap: pretty;
+}
+
+:where(img, video) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--eln-primary);
+  outline-offset: 2px;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.eln-visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}

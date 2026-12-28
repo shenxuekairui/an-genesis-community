@@ -1,0 +1,26 @@
+.heading { margin: 0 0 8px; font-size: 16px; }
+.items { list-style: none; padding: 0; margin: 0; }
+.items li { border-top: 1px solid #dce6e4; }
+.choice { display: flex; gap: 12px; cursor: pointer; }
+.choice:has(input:checked) { background: #e0f5ef; }
+.choice:has(input:disabled) { color: #566a67; cursor: default; }
+.choice input { flex: none; margin: 12px 0 0 4px; width: 20px; height: 20px; accent-color: #00685d; }
+.summary { display: block; padding: 10px 4px; overflow-wrap: anywhere; min-width: 0; }
+.summary small { display: block; color: #436662; font-size: 14px; }
+.summary bdi { color: #436662; font: 14px/1.4 ui-monospace, monospace; }
+.preview { display: block; margin: 3px 0; white-space: pre-wrap; }
+.controls { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; width: 100%; gap: 8px; }
+.controls button {
+  min-height: 44px;
+  border: 1px solid #82aca4;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #f3f9f7;
+  color: #005b50;
+  font: inherit;
+  cursor: pointer;
+}
+.controls .primary { color: white; background: #00685d; border-color: #00685d; }
+.controls button:enabled:hover { background: #e4f4ef; color: #00544b; }
+.controls button:disabled { color: #566a67; background: #f4f5f4; cursor: default; }
+.controls button:focus-visible, .choice input:focus-visible { outline: 3px solid #00685d; outline-offset: 2px; }

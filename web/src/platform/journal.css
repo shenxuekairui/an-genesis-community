@@ -1,0 +1,19 @@
+/* One bundled, offline illustration for the Android notebook. */
+:root {
+  --journal-landscape: url('./river-at-dawn.webp?inline');
+  --journal-serif: 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'STSong', SimSun, serif;
+  --journal-paper: #fbf8f2;
+  --journal-ink: #233d4b;
+  --journal-muted: #566771;
+  --journal-link: #355c73;
+  --journal-accent: #a4462d;
+  --journal-line: #dedbd3;
+  --journal-wash: #eeefed;
+  --journal-edge: #6b818c;
+  --journal-control: linear-gradient(170deg, #fffefa, #eef1ef);
+  --journal-highlight: linear-gradient(160deg, #fffaf2, #f7e6d5);
+  --journal-raised: inset 0 1px 0 #ffffffad, 0 2px 3px #233d4b12;
+  --journal-pressed: inset 0 2px 4px #233d4b24;
+  --journal-touch: 48px;
+  --journal-error: #913b28;
+}

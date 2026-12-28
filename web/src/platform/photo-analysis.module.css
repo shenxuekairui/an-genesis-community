@@ -1,0 +1,119 @@
+.sheet, .actions {
+  color: var(--journal-ink);
+  font: 1rem/1.55 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  outline: none;
+}
+.sheet :is(h3, p, figure, pre) { margin: 0; }
+.sheet p, .sheet small, .sheet figcaption { color: var(--journal-muted); font-size: .925rem; }
+.sheet h3, .setting, .check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.sheet h3 { font-size: 1.05rem; }
+.setting { justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+.setting strong { font-size: .95rem; }
+.sheet [role="alert"], .sheet [role="status"] {
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid;
+  color: var(--journal-link);
+}
+.sheet [role="alert"] { color: var(--journal-error); }
+.sheet img { display: block; inline-size: 100%; border-radius: 10px; }
+.sheet figure img, .sheet details img { margin-block: 6px; }
+.sheet details {
+  border-block: 1px solid var(--journal-line);
+  color: var(--journal-link);
+}
+.sheet summary { padding-block: 12px; cursor: pointer; }
+.sheet pre {
+  white-space: pre-wrap;
+  font: inherit;
+  margin-block: 10px;
+  color: var(--journal-ink);
+}
+.sheet textarea {
+  box-sizing: border-box;
+  display: block;
+  resize: vertical;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin-top: 5px;
+  padding: 9px 12px;
+  border: 1px solid var(--journal-edge);
+  border-radius: 10px;
+  background: var(--journal-paper);
+  font: inherit;
+  color: inherit;
+}
+.check { min-block-size: 48px; color: var(--journal-link); }
+.check input { flex: none; inline-size: 22px; block-size: 22px; accent-color: var(--journal-link); }
+.actions {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  inline-size: 100%;
+}
+.actions button, .sheet button {
+  min-inline-size: 0;
+  min-block-size: 48px;
+  border: 1px solid var(--journal-edge);
+  border-radius: 24px;
+  padding: 7px 13px;
+  background: transparent;
+  color: var(--journal-link);
+  font: 500 .95rem/1.35 system-ui, sans-serif;
+  cursor: pointer;
+  white-space: normal;
+}
+.actions button.primary {
+  flex: 1;
+  background: var(--journal-link);
+  border-color: var(--journal-link);
+  color: white;
+}
+.sheet button:disabled, .actions button:disabled { opacity: .55; cursor: default; }
+.sheet :focus-visible, .actions :focus-visible { outline: 3px solid var(--journal-accent); outline-offset: 2px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 78px), 1fr));
+  gap: 8px;
+}
+.grid button {
+  position: relative;
+  aspect-ratio: 1;
+  align-self: start;
+  inline-size: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--journal-wash);
+  border-radius: 12px;
+  border: 2px solid transparent;
+}
+.grid img { block-size: 100%; object-fit: cover; }
+.grid span {
+  position: absolute;
+  inset: 4px 4px auto auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 24px;
+  block-size: 24px;
+  border-radius: 14px;
+  background: var(--journal-paper);
+  font-size: .825rem;
+  padding-inline: 3px;
+}
+.grid button[aria-pressed="true"] { border-color: var(--journal-link); }
+.grid button[aria-pressed="true"] span { background: var(--journal-link); color: white; }
+@media (max-width: 355px) {
+  .actions button { padding-inline: 9px; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

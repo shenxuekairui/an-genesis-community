@@ -1,0 +1,126 @@
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--eln-space-2) var(--eln-space-3);
+  padding: var(--eln-space-2) var(--eln-space-3);
+  border-radius: var(--eln-radius-md);
+  border: 1px solid var(--eln-border);
+  background: var(--eln-surface-card);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.compact {
+  padding: var(--eln-space-1) var(--eln-space-2);
+}
+
+.main {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--eln-space-2);
+  min-inline-size: 0;
+  flex: 1 1 220px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 2px 10px;
+  border-radius: var(--eln-radius-pill);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.detail {
+  margin: 2px 0 0;
+  color: var(--eln-text-muted);
+  min-inline-size: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eln-space-2);
+  flex: none;
+}
+
+.actionBtn {
+  min-inline-size: var(--eln-target-min);
+  min-block-size: var(--eln-target-min);
+  padding: 6px 14px;
+  border-radius: var(--eln-radius-sm);
+  border: 1px solid var(--eln-border-strong);
+  background: var(--eln-surface-card);
+  color: var(--eln-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.actionBtn:hover {
+  background: var(--eln-surface-subtle);
+}
+
+.neutral {
+  background: var(--eln-surface-subtle);
+  border-color: var(--eln-border);
+}
+
+.neutral .badge {
+  background: #e3ece9;
+  color: var(--eln-text);
+}
+
+.amber {
+  background: var(--eln-amber-bg);
+  border-color: var(--eln-amber-border);
+}
+
+.amber .badge {
+  background: rgba(146, 64, 14, 0.12);
+  color: var(--eln-amber);
+}
+
+.info {
+  background: var(--eln-ref-blue-bg);
+  border-color: var(--eln-ref-blue-border);
+}
+
+.info .badge {
+  background: rgba(30, 64, 175, 0.1);
+  color: var(--eln-ref-blue);
+}
+
+.success {
+  background: var(--eln-success-bg);
+  border-color: var(--eln-success-border);
+}
+
+.success .badge {
+  background: rgba(6, 95, 70, 0.12);
+  color: var(--eln-success);
+}
+
+.danger {
+  background: var(--eln-danger-bg);
+  border-color: var(--eln-danger-border);
+}
+
+.danger .badge {
+  background: rgba(185, 28, 28, 0.12);
+  color: var(--eln-danger);
+}
+
+.danger .actionBtn {
+  border-color: var(--eln-danger);
+  color: var(--eln-danger);
+}
+
+.amber .actionBtn {
+  border-color: var(--eln-amber);
+  color: var(--eln-amber);
+}

@@ -1,0 +1,116 @@
+.workspace, .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: clamp(12px, 2vw, 24px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.workspace {
+  max-width: 1080px;
+  margin-inline: auto;
+  color: var(--eln-text);
+  line-height: 1.55;
+}
+.workspace *, .workspace { box-sizing: border-box; }
+.workspace :is(h2, h3, p) { margin: 0; }
+.workspace > p, .card > p, .workspace td span { color: var(--eln-text-muted); }
+.workspace h2 { font-size: 24px; }
+.workspace h3 { font-size: 18px; }
+.card {
+  background: var(--eln-surface-card);
+  border: 1px solid var(--eln-border);
+  border-radius: var(--eln-radius-lg);
+}
+.bar, .actions, .kinds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.bar { justify-content: space-between; }
+.workspace :is(button, select, textarea) {
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--eln-border-strong);
+  border-radius: var(--eln-radius-sm);
+  background: var(--eln-surface-card);
+  font: inherit;
+  color: inherit;
+}
+.workspace button { color: var(--eln-primary); cursor: pointer; }
+.workspace :is(button:enabled:hover, label:has(input:checked)) { background: var(--eln-primary-soft); }
+.workspace button:disabled {
+  color: var(--eln-text-muted);
+  background: var(--eln-surface-subtle);
+  cursor: default;
+}
+.workspace :focus-visible { outline: 3px solid var(--eln-primary); outline-offset: 2px; }
+.workspace textarea { width: 100%; resize: vertical; font-family: ui-monospace, monospace; }
+.workspace summary { min-height: 44px; padding-block: 8px; cursor: pointer; color: var(--eln-primary); }
+.kinds { min-width: 0; padding: 0; margin: 0; border: 0; }
+.kinds legend { font-weight: 600; margin-bottom: 6px; }
+.kinds label, .workspace th label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 10px;
+  cursor: pointer;
+}
+.kinds label { border-radius: var(--eln-radius-sm); border: 1px solid var(--eln-border); }
+.workspace input { accent-color: var(--eln-primary); width: 18px; height: 18px; margin: 0; }
+.workspace .notice, .issues {
+  padding: 12px;
+  border-radius: var(--eln-radius-sm);
+  color: var(--eln-amber);
+  background: var(--eln-amber-bg);
+}
+.issues { max-height: 28dvh; overflow: auto; }
+.workspace .danger, .workspace [role='alert'], .invalid { color: var(--eln-danger); }
+.workspace .danger, .issues[role='alert'] { background: var(--eln-danger-bg); }
+.scroll {
+  max-height: 46dvh;
+  overflow: auto;
+  border: 1px solid var(--eln-border);
+  border-radius: var(--eln-radius-sm);
+}
+.workspace table { width: 100%; border-spacing: 0; text-align: left; }
+.workspace :is(th, td) { border-bottom: 1px solid var(--eln-border); }
+.workspace :is(thead th, td) { min-width: 8rem; max-width: 28rem; padding: 8px 12px; white-space: pre-wrap; }
+.workspace thead th { position: sticky; top: 0; z-index: 1; background: var(--eln-surface-subtle); }
+.workspace tbody th { width: 1%; white-space: nowrap; }
+.workspace tbody tr:last-child > * { border-bottom: 0; }
+.card > section { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.card > section > button { justify-self: start; }
+.workspace :is(button, select):disabled { opacity: .72; }
+.submission {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--eln-surface-subtle);
+  border-radius: var(--eln-radius-md);
+}
+.submission label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 0;
+}
+.submission .confirmExecution { flex-wrap: nowrap; padding-inline: 8px; }
+.submission input { flex: none; }
+.workspace button.commit { justify-self: start; font-weight: 600; min-height: 48px; }
+.workspace button.commit:enabled {
+  background: linear-gradient(160deg, var(--eln-surface-card), var(--eln-primary-soft));
+  color: var(--eln-primary);
+  border-color: currentColor;
+  box-shadow: 0 2px 3px #233d4b12;
+}
+.workspace button.commit:enabled:hover { filter: brightness(.92); }
+.workspace textarea:read-only { color: var(--eln-text-muted); background: var(--eln-surface-subtle); }

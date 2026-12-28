@@ -1,0 +1,32 @@
+.photo { margin: 12px 0; }
+.photo button[type="button"] {
+  min-height: 44px;
+  width: auto;
+  padding: 8px 16px;
+  font: inherit;
+  color: var(--eln-primary, #00685d);
+  background: var(--eln-primary-soft, #e3f3ec);
+  border: 1px solid var(--eln-primary-border, #b6dfd0);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.photo button[type="button"]:hover { background: var(--eln-primary-soft-hover, #d3ebdf); }
+.photo a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 16px;
+  color: var(--eln-primary, #00685d);
+  text-underline-offset: 3px;
+}
+.photo img {
+  display: block;
+  margin-top: 12px;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(60vh, 720px);
+  object-fit: contain;
+  border-radius: 8px;
+}
+.photo p[role="alert"] { color: var(--eln-danger, #b91c1c); }

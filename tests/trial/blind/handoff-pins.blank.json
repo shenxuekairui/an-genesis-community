@@ -1,0 +1,15 @@
+{
+  "input": null,
+  "snapshotId": null,
+  "generatedAt": null,
+  "forbidden": [],
+  "templateForbidden": [],
+  "csv": null,
+  "documents": {
+    "README.md": null,
+    "run.md": null,
+    "template.md": null,
+    "sources.md": null,
+    "runs.csv": null
+  }
+}

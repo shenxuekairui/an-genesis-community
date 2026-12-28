@@ -1,0 +1,74 @@
+.panel {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 24px);
+  color: #183035;
+  overflow-wrap: anywhere;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+.panel > h2 { margin: 0; font-size: 24px; }
+.panel p { margin: 10px 0; }
+.panel small { display: block; color: #456362; font-size: 14px; }
+.panel [role="alert"] { color: #942525; }
+.panel button:not([aria-label]) {
+  min-height: 44px;
+  padding: 8px 16px;
+  color: #005b50;
+  background: #f3f9f7;
+  border: 1px solid #82aca4;
+  border-radius: 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.panel button:not([aria-label]):enabled:hover { background: #e4f4ef; }
+.panel button[aria-pressed="true"], .panel button.primary {
+  color: white;
+  background: #00685d;
+  border-color: #00685d;
+}
+.panel button[aria-pressed="true"]:enabled:hover,
+.panel button.primary:enabled:hover { background: #00544b; }
+.panel button:disabled {
+  color: #506b66;
+  background: #edf2f1;
+  border-color: #ccdcd8;
+  cursor: default;
+}
+.panel button:focus-visible { outline: 3px solid #00685d; outline-offset: 3px; }
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+.row > div { min-width: 0; flex: 1 1 200px; }
+.row > button:last-of-type { margin-inline-start: auto; }
+.row > .protection {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  background: #f3f9f7;
+  border-radius: 8px;
+}
+.protection ul { margin: 6px 0; padding-inline-start: 22px; }
+.protection small { margin-top: 6px; }
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: white;
+  border: 1px solid #ccdcd8;
+  border-radius: 12px;
+}
+.list:empty { display: none; }
+.list > li { margin: 0; padding: 14px 16px; }
+.list > li + li { border-top: 1px solid #dce9e7; }
+.list strong { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.retry { background: #fff2da; padding: 16px; border-radius: 12px; }
+@media (max-width: 500px) {
+  .row { gap: 6px; }
+  .row > button:not([aria-label]) { flex: 1 0 auto; padding-inline: 8px; }
+  .row > div { flex-basis: 100%; }
+  .list > li { padding: 12px; }
+}

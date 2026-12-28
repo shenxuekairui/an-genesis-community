@@ -1,0 +1,49 @@
+.panel {
+  color: var(--eln-text);
+  font: 16px/1.55 var(--eln-font-sans);
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+.panel :where(h3, h4, p, ul, ol) { margin-block: 6px; }
+.panel small { display: block; color: var(--eln-text-muted); font-size: 14px; }
+.panel [role="alert"] { color: var(--eln-danger); }
+.line { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-block: 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 8px; }
+.entry { margin-block: 12px; border-block-start: 1px solid var(--eln-border); padding-block-start: 10px; }
+.editor {
+  min-inline-size: 0;
+  margin: 10px 0;
+  padding: 14px;
+  background: var(--eln-surface-card);
+  border: 1px solid var(--eln-primary-border);
+  border-radius: var(--eln-radius-md);
+}
+.panel label { display: block; margin-block: 6px; }
+.panel :where(input:not([type="checkbox"]), textarea, select, button) {
+  box-sizing: border-box;
+  color: var(--eln-text);
+  background: var(--eln-surface-card);
+  border: 1px solid var(--eln-border);
+  border-radius: var(--eln-radius-sm);
+  padding: 8px 12px;
+  min-block-size: 44px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  font: inherit;
+}
+.panel :where(input:not([type="checkbox"]), textarea, select) { display: block; inline-size: 100%; }
+.panel input[type="checkbox"] { inline-size: 18px; block-size: 18px; accent-color: var(--eln-primary); vertical-align: middle; }
+.panel textarea { resize: vertical; }
+.panel summary { cursor: pointer; padding-block: 8px; color: var(--eln-primary-hover); }
+.panel button { color: var(--eln-primary-hover); border-color: var(--eln-primary-border); cursor: pointer; }
+.panel button:enabled:hover { background: var(--eln-primary-soft); }
+.panel button.primary:enabled { color: white; border-color: var(--eln-primary); background: var(--eln-primary); }
+.panel button.primary:enabled:hover { background: var(--eln-primary-hover); }
+.panel :is(input, textarea, select, button):disabled {
+  background: var(--eln-surface-subtle);
+  color: var(--eln-text-muted);
+  border-color: var(--eln-border);
+  cursor: default;
+}
+.panel :where(button, input, textarea, select, summary):focus-visible { outline: 3px solid var(--eln-primary); outline-offset: 2px; }
+.body { white-space: pre-wrap; }

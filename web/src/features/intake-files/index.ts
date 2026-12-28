@@ -1,0 +1,45 @@
+export {
+  DEFAULT_CHUNK_BYTES,
+  EMPTY_SHA256,
+  Sha256Hasher,
+  assertNotAborted,
+  createAbortError,
+  sha256Blob,
+  sha256Bytes,
+} from './sha256.ts'
+export type { HashBlobOptions, SliceableBlob } from './sha256.ts'
+
+export {
+  DEFAULT_MAX_FILE_BYTES,
+  DEFAULT_PROMPT_BYTES,
+  FALLBACK_MEDIA_TYPE,
+  MAX_LOCATOR_LENGTH,
+  MAX_NAME_LENGTH,
+  buildExternalSource,
+  buildIntakeManifest,
+  countCodePoints,
+  findForbiddenUnicode,
+  generateLocalFileId,
+  isValidLocalFileId,
+  toCreateSources,
+} from './manifest.ts'
+export type {
+  BlobLikeFile,
+  BuildIntakeManifestOptions,
+  CreateSourcesPlan,
+  ExternalCreateSource,
+  ExternalIntakeInput,
+  ExternalSlotDescriptor,
+  IntakeItemInput,
+  IntakeLimits,
+  IntakeManifest,
+  IntakeProgress,
+  IntakeSlotDescriptor,
+  ManagedCreateSource,
+  ManagedIntakeInput,
+  ManagedLimitStatus,
+  ManagedSlotDescriptor,
+  SlotIssue,
+  SlotIssueCode,
+  ToCreateSourcesOptions,
+} from './manifest.ts'

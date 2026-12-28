@@ -1,0 +1,61 @@
+.scope {
+  display: grid;
+  min-inline-size: 0;
+  gap: 10px;
+  overflow-wrap: anywhere;
+  color: var(--eln-text);
+  line-height: 1.55;
+}
+.scope h3, .scope p { margin: 0; }
+.scope fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.scope legend { font-weight: 600; padding: 0; }
+.scope p, .scope small { font-size: 0.9em; color: var(--eln-text-muted); }
+.scope p[role="alert"] { color: var(--eln-danger); }
+.scope small { display: block; }
+.notice {
+  border-inline-start: 3px solid var(--eln-primary);
+  padding: 8px 12px;
+  background: var(--eln-surface-subtle);
+}
+.notice strong { display: block; color: var(--eln-text); }
+.field {
+  display: grid;
+  align-content: start;
+  min-inline-size: 0;
+  gap: 4px;
+}
+.field label + label { margin-inline-start: 14px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 8px;
+  margin-block-start: 8px;
+}
+.scope label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+  min-block-size: 46px;
+  padding: 10px;
+  background: var(--eln-surface-card);
+  border: 1px solid var(--eln-border);
+  border-radius: var(--eln-radius-sm);
+  cursor: pointer;
+}
+.scope label:has(input:checked) { border-color: var(--eln-primary); }
+.scope label:has(input:disabled) { cursor: default; }
+.scope label:has(input:focus-visible) { outline: 3px solid var(--eln-primary); outline-offset: 2px; }
+.scope span { min-inline-size: 0; }
+.scope input[type="checkbox"] {
+  flex: none;
+  margin: 2px 0 0;
+  inline-size: 20px;
+  block-size: 20px;
+  accent-color: var(--eln-primary);
+}

@@ -1,0 +1,111 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace = "org.angenesis.eln"
+    compileSdk = rootProject.ext.compileSdkVersion
+    buildFeatures { buildConfig true }
+    testOptions.unitTests.includeAndroidResources = true
+    sourceSets.test.resources.srcDir "schemas"
+    defaultConfig {
+        javaCompileOptions.annotationProcessorOptions.arguments += [
+            "room.schemaLocation": "$projectDir/schemas".toString()
+        ]
+        buildConfigField "String", "DEV_HEALTH_URL", '""'
+        buildConfigField "String", "DEV_CERT_BASE64", '""'
+        buildConfigField "String", "DEV_API_ORIGIN", '""'
+        // Kept empty in all shipped build types until a controlled service is provisioned.
+        buildConfigField "String", "FIXED_API_ORIGIN", '""'
+        buildConfigField "String", "INSTANCE_ID", '""'
+        applicationId "org.angenesis.eln"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 23
+        versionName "0.1.22"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    buildTypes {
+        debug {
+            def cert = rootProject.file("../.local/pg17-dev/tls/localhost.pem")
+            def pem = cert.isFile() ? cert.getText("US-ASCII").trim() : ""
+            if (pem && !(pem ==~ /-----BEGIN CERTIFICATE-----[A-Za-z0-9+\/=\r\n]+-----END CERTIFICATE-----/)) {
+                throw new GradleException("Expected a single public development certificate")
+            }
+            def instance = rootProject.file("../.local/pg17-dev/public-instance.txt")
+            def publicId = instance.isFile() ? UUID.fromString(instance.text.trim()).toString() : ""
+            if (pem && !publicId) throw new GradleException("Regenerate local TLS instance metadata")
+            buildConfigField "String", "DEV_CERT_BASE64", '"' + pem.bytes.encodeBase64().toString() + '"'
+            buildConfigField "String", "DEV_API_ORIGIN", '"https://localhost:18443"'
+            buildConfigField "String", "INSTANCE_ID", '"dev-' + publicId + '"'
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+            buildConfigField "String", "DEV_HEALTH_URL", '"http://localhost:13100/healthz"'
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    def cameraVersion = "1.6.2"
+    implementation "androidx.camera:camera-core:$cameraVersion"
+    implementation "androidx.camera:camera-camera2:$cameraVersion"
+    implementation "androidx.camera:camera-lifecycle:$cameraVersion"
+    implementation "androidx.camera:camera-view:$cameraVersion"
+    implementation "androidx.room:room-runtime:2.8.4"
+    implementation "androidx.work:work-runtime:2.10.5"
+    annotationProcessor "androidx.room:room-compiler:2.8.4"
+    testImplementation "org.robolectric:robolectric:4.16.1"
+    testImplementation "androidx.work:work-testing:2.10.5"
+    testImplementation "junit:junit:$junitVersion"
+    implementation "com.squareup.okhttp3:okhttp:4.12.0"
+    testImplementation "com.squareup.okhttp3:okhttp-tls:4.12.0"
+    testImplementation "com.squareup.okhttp3:mockwebserver:4.12.0"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+// The test launcher runs separately from Gradle so no credentials enter the build.
+tasks.register("compileRoomInterop", JavaCompile) {
+    dependsOn "testDebugUnitTest"
+    source rootProject.fileTree("../tests/core/mobile/interop") { include "*.java" }
+    classpath = files(provider { tasks.named("testDebugUnitTest").get().classpath })
+    destinationDirectory = layout.buildDirectory.dir("interop/classes")
+    options.encoding = "UTF-8"
+    options.compilerArgs += ["-proc:none"]
+}
+
+tasks.register("prepareSessionInterop") {
+    dependsOn "compileRoomInterop"
+    doLast {
+        def tests = tasks.named("testDebugUnitTest").get()
+        def args = layout.buildDirectory.file("interop/java.args").get().asFile
+        args.parentFile.mkdirs()
+        def cp = tests.classpath.asPath.replace('\\', '/')
+        args.setText('-cp "' + cp + '"\norg.angenesis.eln.session.SessionInterop\n', 'UTF-8')
+        def compiled = layout.buildDirectory.dir("interop/classes").get().asFile
+        def room = layout.buildDirectory.file("interop/room.args").get().asFile
+        def roomCp = files(compiled, tests.classpath).asPath.replace('\\', '/')
+        room.setText('-cp "' + roomCp + '"\norg.angenesis.eln.drafts.RoomInterop\n', 'UTF-8')
+    }
+}

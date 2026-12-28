@@ -1,0 +1,33 @@
+.panel {
+  min-inline-size: 0;
+  margin-block: 12px;
+  overflow-wrap: anywhere;
+}
+
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 12px;
+  margin-block-start: 12px;
+}
+
+.quotes figure {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--eln-primary-border);
+  border-radius: var(--eln-radius-sm);
+  background: var(--eln-surface-subtle);
+}
+
+.quotes figcaption {
+  font-size: 0.875rem;
+  color: var(--eln-text-muted);
+}
+
+.quotes blockquote {
+  margin: 6px 0 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,77 @@
+.picker {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin-block: 12px;
+  color: var(--eln-text);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.picker :where(button, textarea) {
+  box-sizing: border-box;
+  font: inherit;
+  max-inline-size: 100%;
+  border: 1px solid var(--eln-primary-border);
+  border-radius: var(--eln-radius-sm);
+  color: var(--eln-text);
+  background: var(--eln-surface-card);
+}
+.picker button {
+  min-block-size: 44px;
+  padding: 8px 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--eln-primary-hover);
+  cursor: pointer;
+}
+.picker button:enabled:hover { background: var(--eln-primary-soft); }
+.picker button:disabled { color: var(--eln-text-muted); border-color: var(--eln-border); cursor: default; }
+.picker :focus-visible { outline: 3px solid var(--eln-primary); outline-offset: 2px; }
+.panel {
+  margin-block-start: 10px;
+  padding: clamp(12px, 2vw, 20px);
+  background: var(--eln-surface-subtle);
+  border: 1px solid var(--eln-border);
+  border-radius: var(--eln-radius-md);
+}
+.panel h3 { margin: 0; font-size: 17px; }
+.picker p { margin-block: 8px; color: var(--eln-text-muted); font-size: 14px; }
+.picker p[role="alert"] { color: var(--eln-danger); }
+.picker p[role="status"], .groups strong { color: var(--eln-primary-hover); }
+.picker textarea {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 10px;
+  resize: vertical;
+  border-color: var(--eln-border-strong);
+  font-size: 16px;
+  user-select: text;
+}
+.groups {
+  list-style: none;
+  padding: 0;
+  margin-block: 10px;
+  max-block-size: min(54vh, 32rem);
+  overflow: auto;
+  background: var(--eln-surface-card);
+  border: 1px solid var(--eln-border);
+  border-radius: var(--eln-radius-sm);
+}
+.groups li { padding: 12px; }
+.groups li + li { border-block-start: 1px solid var(--eln-border); }
+.groups strong { font-size: 14px; }
+.prose {
+  margin-block-start: 6px;
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+  overflow-wrap: anywhere;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-block-start: 10px; }
+.panel > .actions button:first-child { margin-inline-end: auto; }
+.picker button.primary { color: white; background: var(--eln-primary); border-color: var(--eln-primary); }
+.picker button.primary:enabled:hover { background: var(--eln-primary-hover); }
+@container (max-width: 420px) {
+  .actions button { flex: 1 1 auto; }
+  .actions button.primary { flex-basis: 100%; }
+}

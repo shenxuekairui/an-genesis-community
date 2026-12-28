@@ -1,0 +1,154 @@
+.page {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  color: var(--journal-ink);
+  background: var(--journal-paper);
+  font: 1rem/1.55 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  padding: env(safe-area-inset-top, 0px) max(6vw, env(safe-area-inset-right, 0px))
+    calc(20px + env(safe-area-inset-bottom, 0px)) max(6vw, env(safe-area-inset-left, 0px));
+}
+
+.page, .page * { box-sizing: border-box; }
+.welcome {
+  flex: none;
+  width: 100%;
+  max-width: 26rem;
+  margin: auto;
+  --edge: min(6vw, 30px);
+  min-width: 0;
+}
+.brand {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(14px, 3vh, 32px) 0 0;
+  min-height: clamp(255px, 84vw, 365px);
+  margin: 0 calc(-1 * var(--edge));
+  text-align: left;
+  padding-left: 8%;
+}
+.brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--journal-landscape) center bottom / cover no-repeat;
+  mask-image: linear-gradient(to bottom, transparent, #000 47%, #000 84%, transparent);
+}
+.brand h1 {
+  font: 600 clamp(32px, 9.2vw, 46px)/1.4 var(--journal-serif);
+  letter-spacing: .09em;
+  margin: 0;
+  color: var(--journal-ink);
+}
+.brand h1 span { color: var(--journal-accent); }
+.brand p {
+  margin: 5px 0 0;
+  font: 500 13px/1.4 Georgia, serif;
+  letter-spacing: .28em;
+  color: var(--journal-link);
+}
+@media (max-height: 650px) {
+  .brand { min-height: 215px; padding-top: 18px; }
+  .brand::before { background-size: 100% 100%; }
+}
+.loading { text-align: center; color: var(--journal-muted); }
+.card { padding: 4px 0 0; text-align: center; }
+.card h2 { margin: 0; font: 600 1.4rem/1.5 var(--journal-serif); letter-spacing: .08em; }
+.card p, .details p { margin: 8px 0 0; color: var(--journal-muted); font-size: .9375rem; }
+.card .feedback { margin-bottom: 18px; }
+.welcome button, .details summary {
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px;
+  font: inherit;
+  line-height: 1.45;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.welcome button:disabled { opacity: .62; cursor: default; }
+.welcome :is(button, summary):focus-visible { outline: 3px solid var(--journal-link); outline-offset: 3px; }
+
+.welcome button {
+  min-height: var(--journal-touch);
+  color: var(--journal-link);
+  border: 1px solid var(--journal-edge);
+  background: var(--journal-control);
+  border-radius: 14px;
+  box-shadow: var(--journal-raised);
+  font-weight: 600;
+}
+.welcome button:enabled:active {
+  box-shadow: var(--journal-pressed);
+  border-color: currentColor;
+}
+.welcome .primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  max-width: 100%;
+  gap: 20px;
+  padding: 8px 12px 8px 28px;
+  border: 1.5px solid var(--journal-accent);
+  border-radius: 32px;
+  color: var(--journal-accent);
+  background: var(--journal-highlight);
+  font-size: 1.1875rem;
+  letter-spacing: .06em;
+}
+.primary svg {
+  flex: none;
+  box-sizing: content-box;
+  padding: 6px;
+  border-radius: 50%;
+  color: white;
+  background: var(--journal-accent);
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 16px;
+  gap: 12px;
+}
+.options button { min-inline-size: 7.4em; padding: 9px 12px; }
+.details .secondary { width: fit-content; }
+.exit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  margin: 12px 0;
+  color: var(--journal-muted);
+  font-size: .9375rem;
+}
+.exit button {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--journal-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.details { border-top: 1px solid var(--journal-line); color: var(--journal-muted); font-size: .9375rem; }
+.details summary { text-align: center; list-style-position: inside; font-weight: 500; }
+.page dl { margin: 16px 0; }
+.page dl > div { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0; }
+.page dd { margin: 0 0 0 auto; color: var(--journal-link); }
+.page footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--journal-line);
+  color: var(--journal-muted);
+  font-size: .875rem;
+}

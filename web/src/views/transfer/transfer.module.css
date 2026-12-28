@@ -1,0 +1,86 @@
+.root,
+.root * {
+  box-sizing: border-box;
+  min-inline-size: 0;
+}
+
+.root {
+  container-type: inline-size;
+  display: grid;
+  gap: 16px;
+  padding: clamp(12px, 2vw, 22px);
+  color: var(--eln-text, #183035);
+  font: 1rem/1.55 var(--eln-font-sans, system-ui, sans-serif);
+  background: var(--eln-surface-card, white);
+  border: 1px solid var(--eln-border, #d5e2dc);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.root :is(fieldset, p) { margin: 0; padding: 0; border: 0; }
+.root legend { padding: 0; font-weight: 650; }
+.root small { color: var(--eln-text-muted, #49645e); display: block; font-size: 0.9rem; }
+.root .warning, .root [role='alert'] { color: #903710; }
+.options > legend { font-size: 1.15rem; }
+.scopes { display: grid; margin-block-start: 10px; gap: 8px; }
+.scopes .choice {
+  border: 1px solid var(--eln-border, #d5e2dc);
+  border-radius: 9px;
+  padding: 10px;
+}
+
+.section {
+  display: grid;
+  gap: 6px;
+}
+.options > .section { margin-block-start: 14px; }
+.section legend { padding-block-end: 6px; }
+.section > p { color: #49645e; }
+.section > .choice { border-block-end: 1px solid #e1ebe6; }
+.choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-block-size: 44px;
+  padding: 8px 4px;
+  cursor: pointer;
+}
+.choice input {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  margin: 0;
+  accent-color: #006b5a;
+}
+.choice:has(:disabled) { cursor: default; color: #536962; }
+.choice:has(:checked) { background: #eff8f3; }
+.scopes .choice:has(:checked) { border-color: #338377; }
+.review { display: grid; gap: 10px; overflow-wrap: anywhere; }
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.actions button {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: 8px 15px;
+  font: inherit;
+  line-height: 1.4;
+  color: #005b50;
+  background: white;
+  border: 1px solid #91b8ae;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.actions .primary, .actions button:enabled:hover {
+  background: #e3f3ec;
+  border-color: #338377;
+}
+.actions button:disabled { background: #edf2f1; color: #506b66; cursor: default; border-color: #ccdcd8; }
+.root :is(button, input):focus-visible { outline: 3px solid #00685d; outline-offset: 2px; }
+
+@container (min-width: 43rem) {
+  .scopes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

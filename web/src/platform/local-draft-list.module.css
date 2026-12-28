@@ -1,0 +1,42 @@
+.drafts {
+  max-width: 800px;
+  padding: 16px;
+  margin: 0 auto;
+  color: #183035;
+  overflow-wrap: anywhere;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+.drafts header, .drafts nav, .drafts li button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.drafts h2 { margin: 0; font-size: 24px; }
+.drafts button {
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  color: #005b50;
+  background: #f3f9f7;
+  border: 1px solid #82aca4;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.drafts ul { padding: 0; list-style: none; border-block: 1px solid #ccdcd8; }
+.drafts li + li { border-top: 1px solid #dce6e4; }
+.drafts li button {
+  box-sizing: border-box;
+  width: 100%;
+  text-align: left;
+  padding: 12px 8px;
+  background: transparent;
+  border: 0;
+}
+.drafts li span { min-width: 0; }
+.drafts bdi { font: 14px/1.6 ui-monospace, monospace; }
+.drafts small { font-size: 14px; color: #436662; }
+.drafts button:disabled { cursor: default; color: #667976; background: #f4f5f4; }
+.drafts button:enabled:hover { background: #e4f4ef; }
+.drafts button:focus-visible { outline: 3px solid #00685d; outline-offset: 2px; }

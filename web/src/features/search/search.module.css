@@ -1,0 +1,56 @@
+.panel, .results, .panel fieldset, .cards, .cards li, .pin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  gap: 12px;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.panel, .pin {
+  border: 1px solid var(--eln-border, #d7e3de);
+  border-radius: 12px;
+  background: var(--eln-surface-card, white);
+  padding: 16px;
+}
+
+.panel fieldset, .cards { border: 0; padding: 0; }
+.panel :is(h2, h3, p) { margin: 0; }
+.panel h2 { font-size: 18px; }
+.panel h3 { font-size: 16px; }
+.panel p { font-size: 14px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.panel label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.panel :is(button, input, select), .row button {
+  font: inherit;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  border: 1px solid var(--eln-border, #a6c1b8);
+  background: var(--eln-surface-card, white);
+  color: var(--eln-text, #183035);
+  border-radius: 8px;
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+.panel input[type="checkbox"] { inline-size: 20px; margin: 0; }
+.panel button, .row button, .editor summary { cursor: pointer; }
+.panel button.primary { color: white; background: var(--eln-primary, #00685d); }
+.panel button:disabled { opacity: 0.6; cursor: default; }
+.panel :is(button, summary):hover, .row button:hover { outline: 2px solid #00685d; }
+.editor summary { color: #00685d; font-weight: 600; line-height: 44px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px; }
+.grid :is(input:not([type="checkbox"]), select) { inline-size: 100%; min-width: 0; }
+.cards li { border-top: 1px solid var(--eln-border, #d7e3de); padding-block: 8px; gap: 4px; }
+.cards .title { text-align: start; color: #00685d; font-weight: 600; border: none; padding-inline: 0; }
+.cards li > div, .row span { font-size: 14px; }
+.panel [role="alert"] { color: #8b3619; }
+.pin { background: #f5f8f5; white-space: pre-wrap; }
+.pin button { justify-self: end; }
+
+.panel button[aria-current="true"] { background: var(--eln-primary-soft, #e7f6ef); }
+.panel button:focus-visible { outline: 3px solid var(--eln-primary, #00685d); outline-offset: 2px; }
+@media (max-width: 520px) {
+  .panel { padding: 10px; }
+  .panel :is(input, select, button) { min-inline-size: 0; }
+  .panel .row > label { max-inline-size: 100%; }
+}

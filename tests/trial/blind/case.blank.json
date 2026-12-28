@@ -1,0 +1,12 @@
+{
+  "records": { "A": null, "B": null, "C": null },
+  "decisionStep": null,
+  "sources": {
+    "S2": { "code": null, "version": null },
+    "S4": { "code": null, "version": null },
+    "S5": { "code": null, "version": null },
+    "F1": { "code": null, "version": null },
+    "F2": { "code": null, "version": null }
+  },
+  "missing": { "code": null, "version": null, "slot": null }
+}

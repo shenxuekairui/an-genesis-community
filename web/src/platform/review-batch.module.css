@@ -1,0 +1,39 @@
+.batch, .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.card {
+  gap: 5px;
+  border: 1px solid var(--eln-border);
+  border-radius: var(--eln-radius-sm);
+  padding: 12px;
+}
+.card:has(input:checked), .batch[aria-label="确认批量采纳"] .card {
+  border-color: var(--eln-primary-border);
+  background: var(--eln-primary-soft);
+}
+.batch .card .toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 44px;
+  cursor: pointer;
+}
+.batch small { color: var(--eln-text-muted); }
+.batch pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.batch :is(select, textarea) { min-inline-size: 0; max-inline-size: 100%; }
+.batch .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.batch button.primary:enabled {
+  background: var(--eln-primary);
+  border-color: var(--eln-primary);
+  color: white;
+}
+.batch button.primary:enabled:hover { background: var(--eln-primary-hover); }

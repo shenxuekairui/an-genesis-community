@@ -1,0 +1,17 @@
+.toolbar > button:last-child {
+  grid-column: 1 / -1;
+}
+
+@container capture-panel (inline-size >= 620px) {
+  .toolbar[role="group"] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .toolbar > button:last-child {
+    grid-column: auto;
+  }
+}
+
+.path {
+  white-space: break-spaces;
+}

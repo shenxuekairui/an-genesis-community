@@ -1,0 +1,22 @@
+.snapshot {
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.snapshot h3 { margin: 16px 0 4px; font-size: 16px; }
+.snapshot p { margin: 4px 0; }
+.snapshot select, .retry {
+  min-block-size: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  border: 1px solid var(--eln-border);
+  border-radius: var(--eln-radius-sm);
+  color: var(--eln-text);
+  background: var(--eln-surface-card);
+}
+.snapshot select { display: block; width: 100%; margin: 4px 0 12px; }
+.snapshot select:focus-visible, .retry:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.text { white-space: pre-wrap; user-select: text; }

@@ -1,0 +1,35 @@
+export {
+  DEFAULT_MAX_DEPTH,
+  DEFAULT_MAX_PATHS,
+  MAX_ALLOWED_DEPTH,
+  MAX_ALLOWED_PATHS,
+  projectReverseTrace,
+  traceRefKey,
+} from './reverse-trace.ts'
+export { createTraceService } from './trace-service.ts'
+export { TraceFeatureError } from './types.ts'
+export type {
+  DownstreamTracePath,
+  ProjectedAnalysisGroup,
+  ProjectedAnalysisInputNode,
+  ProjectedAnalysisVersion,
+  ProjectedMeasurement,
+  ProjectedMeasurementAsset,
+  ProjectedMeasurementAttachedFile,
+  ProjectedMeasurementSampleState,
+  ProjectedRetestEvidence,
+  ProjectedRetestEvidenceEdge,
+  ProjectedSampleRelationScope,
+  ProjectedSampleState,
+  ReverseTraceOptions,
+  ReverseTracePath,
+  ReverseTraceProjection,
+  ReverseTraceStep,
+  SameNameNodeGroup,
+  SameNameNodeMember,
+  TraceAssetAvailability,
+  TraceErrorCode,
+  TraceNodeKey,
+  TraceService,
+  TraceServiceOptions,
+} from './types.ts'

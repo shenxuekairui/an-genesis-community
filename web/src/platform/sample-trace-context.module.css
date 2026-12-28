@@ -1,0 +1,29 @@
+.inputs {
+  min-width: 0;
+  margin-block: 12px;
+  overflow-wrap: anywhere;
+  color: var(--eln-text);
+}
+.inputs article {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  border-inline-start: 3px solid var(--eln-primary-border);
+  background: var(--eln-surface-subtle);
+  padding: 12px;
+  margin-block: 8px;
+}
+.inputs p { margin-block: 4px; }
+.inputs small { color: var(--eln-text-muted); }
+.inputs button, .back {
+  min-height: 44px;
+  color: var(--eln-primary);
+  padding: 8px 12px;
+  border: 1px solid var(--eln-border-strong);
+  border-radius: var(--eln-radius-sm);
+  background: var(--eln-surface-card);
+  font: inherit;
+  cursor: pointer;
+}
+.inputs button:disabled { cursor: default; color: var(--eln-text-muted); }
+.inputs button:enabled:hover, .back:hover { background: var(--eln-primary-soft); }

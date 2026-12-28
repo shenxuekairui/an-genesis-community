@@ -1,0 +1,65 @@
+.scope {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin-block: 12px;
+  color: var(--eln-text);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.panel {
+  box-sizing: border-box;
+  margin-block-start: 10px;
+  padding: clamp(10px, 2vw, 18px);
+  border: 1px solid var(--eln-border);
+  border-radius: var(--eln-radius-md);
+  background: var(--eln-surface-subtle);
+}
+.scope button {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: 8px 12px;
+  font: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--eln-primary-border);
+  border-radius: var(--eln-radius-sm);
+  background: var(--eln-surface-card);
+  color: var(--eln-primary-hover);
+  cursor: pointer;
+}
+.scope button:enabled:hover { background: var(--eln-primary-soft); }
+.scope button:disabled { color: var(--eln-text-muted); border-color: var(--eln-border); cursor: default; }
+.scope :focus-visible { outline: 3px solid var(--eln-primary); outline-offset: 2px; }
+.panel p, .panel small { font-size: 14px; color: var(--eln-text-muted); }
+.panel p { margin-block: 0 10px; }
+.panel p[role="alert"] { color: var(--eln-danger); }
+.description { display: grid; gap: 3px; color: var(--eln-text); min-inline-size: 0; }
+.description > * { min-inline-size: 0; }
+.description + p { margin-block-start: 8px; }
+.views, .rows {
+  margin-block: 8px 12px;
+  max-block-size: min(42vh, 24rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.views {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 8px;
+  padding: 5px;
+  list-style: none;
+}
+.views li { min-inline-size: 0; }
+.views button { inline-size: 100%; block-size: 100%; text-align: start; }
+.rows { padding-inline-start: 2.4rem; }
+.rows li { padding: 8px 6px; border-block-start: 1px solid var(--eln-border); }
+.rows strong, .rows small { display: block; }
+.rows strong { font-weight: 600; white-space: pre-wrap; }
+.actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.actions button:first-child:not(:only-child) { margin-inline-end: auto; }
+.actions button.confirm { color: white; border-color: var(--eln-primary); background: var(--eln-primary); }
+.actions button.confirm:enabled:hover { background: var(--eln-primary-hover); }
+@container (max-width: 420px) {
+  .actions button { flex: 1 1 auto; }
+  .actions button.confirm { flex-basis: 100%; }
+}

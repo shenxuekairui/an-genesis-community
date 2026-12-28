@@ -1,0 +1,50 @@
+.panel, .editor, .source {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+.panel { container-type: inline-size; }
+.panel .more { justify-self: start; background: transparent; border-style: dashed; }
+.panel .editor h4, .panel .source h4 { color: #185f56; font-size: 1.06rem; }
+.panel .editor p { line-height: 1.55; }
+.panel .editor textarea { min-height: 74px; field-sizing: content; max-height: 24rem; }
+.panel .editor label { gap: 6px; }
+.panel .editor .guidance {
+  border-inline-start: 3px solid #98b9ad;
+  padding: 5px 0 5px 12px;
+  display: grid;
+  gap: 4px;
+  font-size: .93rem;
+}
+.panel .source pre { margin: 0; line-height: 1.75; }
+.panel .source figure { gap: 12px; }
+.panel .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.panel .choices button[aria-pressed=true], .panel button.save:enabled {
+  border-color: #468278;
+  background: linear-gradient(115deg, #d9efe7, #f1f6e9);
+  color: #074f45;
+  font-weight: 650;
+}
+.panel .warning { color: #883d1d; font-weight: 600; }
+.columns { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.panel .source {
+  padding: 12px;
+  border-radius: 14px;
+  background: #eff5f1;
+  overflow: auto;
+  max-height: 55vh;
+  overscroll-behavior: contain;
+}
+.source figure { display: grid; gap: 8px; }
+.source pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.image { overflow: auto; border-radius: 6px; }
+.image img { width: 100%; height: auto; display: block; }
+.image img.zoom { width: auto; min-width: 160%; max-width: none; }
+.panel .editor label.check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.panel .check input { flex: none; }
+@container (min-width: 600px) {
+  .columns { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 20px; }
+  .panel .source { position: sticky; top: 20px; max-height: calc(100vh - 100px); }
+}

@@ -1,0 +1,22 @@
+.conditions { min-width: 0; border-top: 1px solid var(--eln-border); padding-top: 16px; }
+.group { border: none; padding: 0; margin: 0; min-width: 0; }
+.group legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
+.controls { display: grid; gap: 8px 16px; grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr)); }
+.conditions .group input[type=text] {
+  display: block;
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  margin-block: 4px;
+  padding-inline: 10px;
+  font: inherit;
+  color: inherit;
+  background: var(--eln-surface-card);
+  border: 1px solid var(--eln-border-strong);
+  border-radius: var(--eln-radius-sm);
+}
+.conditions .group input[type=text]:disabled { background: var(--eln-surface-subtle); }
+.toggle { display: flex; align-items: center; column-gap: 8px; min-height: 44px; }
+.conditions .cell { width: 100%; text-align: start; white-space: pre-wrap; overflow-wrap: anywhere; }
+.conditions .cell[aria-pressed=true] { background: var(--eln-primary-soft); border-color: var(--eln-primary); }
+.cell small { display: block; color: var(--eln-text-muted); }

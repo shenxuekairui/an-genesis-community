@@ -1,0 +1,60 @@
+.desk {
+  min-inline-size: 0;
+  max-inline-size: 1140px;
+  margin-inline: auto;
+  padding-block: 16px;
+  overflow-wrap: anywhere;
+  font: 16px/1.55 var(--eln-font-sans);
+  color: var(--eln-text);
+  container-type: inline-size;
+}
+.panel {
+  margin: 0 clamp(12px, 2.5vw, 24px) 14px;
+  padding: clamp(12px, 2.5vw, 22px);
+  background: var(--eln-surface-card);
+  border: 1px solid var(--eln-border);
+  border-radius: var(--eln-radius-md);
+}
+.panel h2 { margin: 0 auto 0 0; font-size: 21px; }
+.panel h3 { margin-block: 12px 4px; font-size: 17px; }
+.panel p { margin-block: 10px; font-size: 14px; color: var(--eln-text-muted); }
+.panel .prose { font-size: 16px; color: var(--eln-text); white-space: pre-wrap; max-block-size: 30vh; overflow: auto; }
+.panel p[role="alert"] { color: var(--eln-danger); }
+.panel p[role="status"] { color: var(--eln-primary-hover); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.row + .row { margin-block-start: 14px; }
+.row > * { min-inline-size: 0; max-inline-size: 100%; }
+.row label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.row input, .row button, .panel button {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--eln-primary-border);
+  border-radius: var(--eln-radius-sm);
+  padding: 8px 12px;
+  color: var(--eln-primary-hover);
+  background: var(--eln-surface-card);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  font: inherit;
+}
+.row input { inline-size: 6rem; border-color: var(--eln-border-strong); color: inherit; cursor: text; }
+.row button:enabled:hover, .panel button:enabled:hover { background: var(--eln-primary-soft); }
+.panel :disabled, .row :disabled { color: var(--eln-text-muted); background: var(--eln-surface-subtle); cursor: default; }
+.row :focus-visible, .panel :focus-visible { outline: 3px solid var(--eln-primary); outline-offset: 2px; }
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  padding: 0;
+  margin: 16px 0 0;
+  gap: 10px;
+  list-style: none;
+}
+.list button { display: grid; inline-size: 100%; block-size: 100%; gap: 4px; padding: 14px; text-align: start; }
+.list span, .list small { font-size: 14px; color: var(--eln-text-muted); }
+.list small { font-variant-numeric: tabular-nums; font-size: 13px; }
+@container (max-width: 470px) {
+  .row h2 { flex-basis: 100%; font-size: 19px; }
+  .row button { flex: 1 1 auto; }
+}
