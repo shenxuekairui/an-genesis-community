@@ -1,4 +1,5 @@
 import { BlockList, isIPv4 } from 'node:net'
+import { domainToASCII, domainToUnicode } from 'node:url'
 import { isProxy } from 'node:util/types'
 import { Type as T } from '@sinclair/typebox'
 import { Check } from '@sinclair/typebox/value'
@@ -28,6 +29,15 @@ group.addSubnet('224.0.0.0', 4)
 group.addAddress('255.255.255.255')
 group.addSubnet('ff00::', 8, 'ipv6')
 
+function validLabel(label: string) {
+  if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)) return false
+  if (!label.startsWith('xn--')) return true
+  // Some Node 24 releases preserve an undecodable ACE label verbatim.
+  // A valid encoded label must decode to Unicode and round-trip independently.
+  const decoded = domainToUnicode(label)
+  return /[^\x00-\x7f]/.test(decoded) && domainToASCII(decoded) === label
+}
+
 function originIssue(value: string) {
   const url = URL.parse(value)
   if (!url || url.protocol !== 'https:' || url.origin !== value || url.port === '0') return 'INVALID_HTTPS_ORIGIN'
@@ -37,8 +47,7 @@ function originIssue(value: string) {
     if (local.check(host.slice(1, -1), 'ipv6')) return 'LOCAL_ONLY'
     if (group.check(host.slice(1, -1), 'ipv6')) return 'NOT_UNICAST'
   } else {
-    if (host.length > 253 || host.split('.').some(part =>
-      !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(part))) return 'INVALID_HTTPS_ORIGIN'
+    if (host.length > 253 || !host.split('.').every(validLabel)) return 'INVALID_HTTPS_ORIGIN'
     if (isIPv4(host) && local.check(host)) return 'LOCAL_ONLY'
     if (isIPv4(host) && group.check(host)) return 'NOT_UNICAST'
   }

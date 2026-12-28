@@ -474,11 +474,16 @@ describe('REQ-B03-01: readingContinuation compatibility maintenance', () => {
     // Harness smoke check: mountBatchViewHarness forwards readingContinuation option & update()
     const container = document.createElement('div')
     document.body.appendChild(container)
-    const handle = mountBatchViewHarness(container, {
-      preset: 'empty',
-      initialText: READING_TWO_VALID_ONE_INVALID_TSV,
-      initialRowKind: 'reading',
-      readingContinuation: true,
+    // Flush StrictMode's initial effect cleanup before dispatching the first
+    // request. A visible DOM alone can precede the cleanup and remount.
+    let handle!: ReturnType<typeof mountBatchViewHarness>
+    await act(async () => {
+      handle = mountBatchViewHarness(container, {
+        preset: 'empty',
+        initialText: READING_TWO_VALID_ONE_INVALID_TSV,
+        initialRowKind: 'reading',
+        readingContinuation: true,
+      })
     })
     try {
       await waitFor(() => expect(within(container).getByTestId('batch-view-root')).toBeTruthy())

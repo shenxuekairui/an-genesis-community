@@ -127,6 +127,14 @@ test('an agreed LAN plan can still be outside the fixed Android DNS subset', () 
   }
 })
 
+test('every encoded DNS label must decode even when another label is valid', () => {
+  for (const host of ['xn--a.test', 'xn--bcher-kva.xn--a.test', 'lab.xn--0.test']) {
+    const input = plan('https://' + host)
+    assert.deepEqual(blocked(input).issues, ['INVALID_HTTPS_ORIGIN'])
+    assert.equal(checkFixedDnsPlan({ ...input, androidDebug: false }).androidFixedDns, 'not-evaluated')
+  }
+})
+
 test('fixed DNS cannot override any common rejection or infer a non-debug build', () => {
   for (const input of [
     ...['app.localhost', '127.1', 'lab.010', 'lab.0x', '0x7f.0x1', 'bücher.test', 'xn--a.test',
