@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    name: Source scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Scan the checked-out sources with Gitleaks 8.30.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 --output "$archive" \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" dir . --no-banner --redact=100 --ignore-gitleaks-allow \
+            --report-format=json --report-path="$RUNNER_TEMP/findings.json" --exit-code=0
+          node .github/ci/review-findings.mjs "$RUNNER_TEMP/findings.json"
+
+  windows:
+    name: ${{ matrix.suite }} ${{ matrix.part }}
+    runs-on: windows-2025
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: Build
+          - suite: First-path
+          - { suite: Unit, part: '1/4' }
+          - { suite: Unit, part: '2/4' }
+          - { suite: Unit, part: '3/4' }
+          - { suite: Unit, part: '4/4' }
+          - { suite: Browser, part: '1/3' }
+          - { suite: Browser, part: '2/3' }
+          - { suite: Browser, part: '3/3' }
+    env:
+      ELN_TEST_LOW_PORT: '1'
+      ELN_D07_REPORTS: '1'
+      ELN_CHANNEL: msedge
+      VITEST_MAX_WORKERS: '2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.x'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: TypeScript
+        if: matrix.suite == 'Build'
+        run: npm run typecheck
+      - name: Client build
+        if: matrix.suite == 'Build'
+        run: npm run build
+      - name: Offline model fixtures
+        if: matrix.suite == 'Build'
+        run: npm run eval:c04
+      - name: Unit tests
+        if: matrix.suite == 'Unit'
+        run: npm test -- --shard=${{ matrix.part }} --maxWorkers=2
+      - name: Edge browser regressions
+        if: matrix.suite == 'Browser'
+        run: npm run smoke -- --shard=${{ matrix.part }} --reporter=list
+      - name: Preserve the tested SHA on a local branch for isolated PostgreSQL
+        if: matrix.suite == 'First-path'
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected checkout' }
+          git switch -C main HEAD
+      - name: Offline build and full first path
+        if: matrix.suite == 'First-path'
+        run: npm run e2e:first-path
